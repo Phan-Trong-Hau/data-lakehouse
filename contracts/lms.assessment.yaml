@@ -1,0 +1,13 @@
+dataset: lms.assessment
+version: 1
+owner: lms-team
+grain: [submission_id]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  submission_id: {type: string, required: true, unique: true}
+  student_ref: {type: string, required: true, classification: personal}
+  course: {type: string, required: true}
+  assessment: {type: string, required: true}
+  submitted_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}
+  score: {type: double, required: true, unit: percent, min: 0, max: 100}

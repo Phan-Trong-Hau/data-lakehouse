@@ -1,0 +1,17 @@
+dataset: crm.student
+version: 1
+owner: crm-team
+grain: [student_id, effective_at, change_seq]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  student_id: {type: string, required: true}
+  full_name: {type: string, required: true, classification: personal}
+  dob: {type: date, classification: personal}
+  phone: {type: string, classification: personal}
+  email: {type: string, classification: personal}
+  city: {type: string}
+  program: {type: string, required: true}
+  status: {type: string, required: true, enum: [active, leave, withdrawn, graduated]}
+  effective_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}
+  change_seq: {type: bigint, required: true, min: 0}

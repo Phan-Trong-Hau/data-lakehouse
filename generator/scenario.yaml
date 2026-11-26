@@ -1,0 +1,20 @@
+# Synthetic university. All people are invented; names are random combinations.
+seed: 20240101
+year: 2024
+persons: 600
+# chance that a person exists in each source
+presence: {crm: 0.95, lms: 0.95, finance: 0.85}
+siblings: 0.05        # shares surname, phone and (twins) date of birth with another person
+namesakes: 0.04       # same full name as an unrelated person
+crm_changes: 0.6      # chance that a student has later changes (city, program, status)
+crm_late: 0.15        # a change that arrives in the next file although effective earlier
+activity_per_day: 200
+activity_errors:      # chance per row on a normal day; a bad day multiplies it
+  missing_student: 0.004
+  bad_duration: 0.004
+  bad_time: 0.004
+  duplicate: 0.01
+  late: 0.02
+  messy_code: 0.03    # ' aaa ' instead of AAA: recoverable
+  unknown_course: 0.002
+bad_day: {probability: 0.08, multiplier: 8}

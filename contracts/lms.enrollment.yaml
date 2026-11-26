@@ -1,0 +1,14 @@
+dataset: lms.enrollment
+version: 1
+owner: lms-team
+grain: [enrollment_id, effective_at, change_seq]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  enrollment_id: {type: string, required: true}
+  student_ref: {type: string, required: true, classification: personal}
+  course: {type: string, required: true}
+  term: {type: string, required: true}
+  status: {type: string, required: true, enum: [enrolled, withdrawn, completed]}
+  effective_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}
+  change_seq: {type: bigint, required: true, min: 0}

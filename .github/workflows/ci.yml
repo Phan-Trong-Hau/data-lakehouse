@@ -1,0 +1,36 @@
+# Written for GitHub Actions; NOT executed yet (nothing was pushed). See docs/STATUS.md.
+name: ci
+on: pull_request
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: Contracts stay compatible
+        run: |
+          git worktree add ../base "origin/${BASE_REF}"
+          uv run python -m lakehouse.contracts ../base/contracts contracts
+        env: {BASE_REF: "${{ github.base_ref }}"}
+      - name: Build only what changed
+        run: |
+          uv run python -m generator.sources data/landing data/truth
+          uv run python -m lakehouse.cli ingest
+          uv run python -m tools.dbt_ci ../base/dbt dbt data/lake data/ci
+  impact:
+    runs-on: ubuntu-latest
+    permissions: {contents: read, pull-requests: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: astral-sh/setup-uv@v5
+      - run: git worktree add ../base "origin/${BASE_REF}"
+        env: {BASE_REF: "${{ github.base_ref }}"}
+      - run: uv run python -m tools.impact ../base . > impact.md
+      - run: gh pr comment "$PR" --body-file impact.md
+        env: {GH_TOKEN: "${{ github.token }}", PR: "${{ github.event.number }}"}

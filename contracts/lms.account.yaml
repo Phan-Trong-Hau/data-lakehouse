@@ -1,0 +1,12 @@
+dataset: lms.account
+version: 1
+owner: lms-team
+grain: [lms_ref]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  lms_ref: {type: string, required: true, unique: true}
+  full_name: {type: string, required: true, classification: personal}
+  email: {type: string, classification: personal}
+  dob: {type: date, classification: personal}
+  updated_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}

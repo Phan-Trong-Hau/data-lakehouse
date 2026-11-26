@@ -1,0 +1,10 @@
+version: 2
+sources:
+  - name: bronze
+    schema: bronze
+    tables: [{name: lms_activity}, {name: lms_account}, {name: lms_enrollment},
+             {name: lms_assessment}, {name: crm_student}, {name: finance_account},
+             {name: finance_payment}]
+  - name: identity
+    schema: identity
+    tables: [{name: link}]

@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: dim_student
+    columns: [{name: student_key, data_tests: [unique, not_null]}]
+  - name: dim_course
+    columns: [{name: course_key, data_tests: [unique, not_null]}]
+  - name: dim_date
+    columns: [{name: date_key, data_tests: [unique, not_null]}]
+  - name: fact_activity_daily
+    columns:
+      - name: student_key
+        data_tests: [{relationships: {arguments: {to: ref('dim_student'), field: student_key}}}]
+      - name: course_key
+        data_tests: [{relationships: {arguments: {to: ref('dim_course'), field: course_key}}}]
+      - name: date_key
+        data_tests: [{relationships: {arguments: {to: ref('dim_date'), field: date_key}}}]
+  - name: fact_assessment
+    columns: [{name: submission_id, data_tests: [unique, not_null]}]
+  - name: fact_payment
+    columns: [{name: payment_id, data_tests: [unique, not_null]}]
+  - name: student_360
+    columns: [{name: student_key, data_tests: [unique, not_null]}]

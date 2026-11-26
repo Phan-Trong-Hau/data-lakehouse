@@ -1,0 +1,17 @@
+name: lakehouse
+version: "0.2.0"
+profile: lakehouse
+model-paths: [models]
+macro-paths: [macros]
+seed-paths: [seeds]
+snapshot-paths: [snapshots]
+test-paths: [tests]
+vars:
+  as_of: "2024-12-31"
+models:
+  lakehouse:
+    silver: {+schema: silver, +materialized: table}
+    gold: {+schema: gold, +materialized: table}
+seeds: {lakehouse: {+schema: silver}}
+snapshots: {lakehouse: {+schema: silver}}
+flags: {send_anonymous_usage_stats: false}

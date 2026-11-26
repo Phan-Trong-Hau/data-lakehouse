@@ -1,0 +1,12 @@
+dataset: finance.payment
+version: 1
+owner: finance-team
+grain: [payment_id]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  payment_id: {type: string, required: true, unique: true}
+  payer_ref: {type: string, required: true, classification: personal}
+  term: {type: string, required: true}
+  amount: {type: bigint, required: true, unit: VND, min: 1, max: 500000000}
+  paid_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}

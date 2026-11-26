@@ -1,0 +1,1 @@
+- Độ trễ từ commit nguồn tới thấy trong Delta (40 lần, khoá mới mỗi lần, gồm thời gian dò đọc): p50 0.92 s, p95 1.03 s, max 1.17 s; tải máy 2.4.

@@ -1,0 +1,23 @@
+# One definition per metric. `count_students` is what small-group suppression counts.
+facts:
+  activity: {table: fact_activity_daily, keys: [student_key, course_key, date_key]}
+  assessment: {table: fact_assessment, keys: [student_key, course_key, date_key]}
+  payment: {table: fact_payment, keys: [student_key, date_key]}
+  enrollment: {table: fact_enrollment_snapshot, keys: [student_key, course_key, date_key], semi_additive: true}
+dims:
+  student: {table: dim_student, key: student_key, columns: {city: city, program: program, student_status: status}}
+  course: {table: dim_course, key: course_key, columns: {course: course}}
+  date: {table: dim_date, key: date_key, columns: {month: month, weekday: weekday, calendar_term: term, day: date_key}}
+metrics:
+  events: {fact: activity, agg: sum, column: events, label: Số sự kiện học}
+  seconds: {fact: activity, agg: sum, column: seconds, label: Giây học}
+  active_students: {fact: activity, agg: count_distinct, column: student_key, label: Sinh viên hoạt động}
+  submissions: {fact: assessment, agg: count, column: submission_id, label: Số lần nộp}
+  avg_score: {fact: assessment, agg: avg, column: score, label: Điểm trung bình}
+  low_scores: {fact: assessment, agg: count, column: submission_id, where: [score, lt, 50], label: Số lần dưới 50}
+  revenue: {fact: payment, agg: sum, column: amount_vnd, label: Học phí thu (VND)}
+  payments: {fact: payment, agg: count, column: payment_id, label: Số khoản nộp}
+  enrolled: {fact: enrollment, agg: count, column: enrollment_id, where: [status, eq, enrolled], label: Ghi danh hiệu lực}
+  seconds_per_active: {ratio: [seconds, active_students], label: Giây học mỗi sinh viên hoạt động}
+  fail_rate: {ratio: [low_scores, submissions], label: Tỷ lệ bài dưới 50}
+  revenue_per_payment: {ratio: [revenue, payments], label: Tiền mỗi khoản}

@@ -1,0 +1,62 @@
+# All ports bind to 127.0.0.1. Images are pinned by digest. Docker Hub and Quay no longer serve
+# minio/minio without login (checked 2026-11-25), hence the Chainguard build; see docs/adr/002.
+name: data-lakehouse
+services:
+  minio:
+    profiles: [core]
+    image: cgr.dev/chainguard/minio@sha256:f6243be11aaaa2fe654d260558e2b3fcef50135e78a3abfd0db802b13444f059
+    command: [server, /data, --console-address, ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?run make env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?run make env}
+    ports: ["127.0.0.1:9100:9000", "127.0.0.1:9101:9001"]
+    volumes: [minio:/data]
+    mem_limit: 512m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  postgres:
+    profiles: [core]
+    image: postgres@sha256:3950ad7c3148ca2175ef1b6c36c9efbf78957ae8fbe8b3a5d7c35af50500382f
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=40,
+              -c, wal_level=logical, -c, max_slot_wal_keep_size=128MB, -c, max_wal_size=128MB]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make env}
+      POSTGRES_DB: lakehouse
+    ports: ["127.0.0.1:9110:5432"]
+    volumes: [postgres:/var/lib/postgresql/data]
+    mem_limit: 256m
+    security_opt: ["no-new-privileges:true"]
+  redpanda:
+    profiles: [cdc]
+    image: redpandadata/redpanda@sha256:f2f8bb89f1a0747cc6f86440cb3a0916e981e136e1d72392bab179f73492fb0f
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --memory=300M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=INT://0.0.0.0:29092,EXT://0.0.0.0:9092
+      - --advertise-kafka-addr=INT://redpanda:29092,EXT://127.0.0.1:9120
+    ports: ["127.0.0.1:9120:9092"]
+    volumes: [redpanda:/var/lib/redpanda/data]
+    mem_limit: 700m
+    security_opt: ["no-new-privileges:true"]
+  debezium:
+    profiles: [cdc]
+    image: quay.io/debezium/server@sha256:810949753656c909cd546fae755dac1ee2bf6ec54f8c2637da94b45c3ed6d788
+    depends_on: [redpanda, postgres]
+    environment:
+      JAVA_OPTS: -Xmx256m
+      DEBEZIUM_SOURCE_DATABASE_PASSWORD: ${CDC_PASSWORD:?run make env}
+    volumes: ["./cdc/application.properties:/debezium/config/application.properties:ro",
+              "debezium:/debezium/data"]
+    mem_limit: 640m
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  redpanda:
+  debezium:
+  minio:
+  postgres:

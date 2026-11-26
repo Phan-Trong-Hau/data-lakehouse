@@ -6,3 +6,10 @@ __pycache__/
 node_modules/
 .next/
 data/
+/target
+dbt_packages/
+dbt/target/
+dbt/logs/
+dbt/package-lock.yml
+logs/
+.hypothesis/

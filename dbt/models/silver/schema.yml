@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: silver_activity
+    description: Một dòng là một sự kiện học; đã bỏ trùng theo event_id.
+    columns:
+      - {name: event_id, description: Khoá tự nhiên của LMS, data_tests: [unique, not_null]}
+      - {name: student_ref, description: Mã sinh viên ở LMS, data_tests: [not_null]}
+      - {name: course, description: Mã khoá viết hoa; có thể là mã lạ}
+      - {name: occurred_at, description: Thời điểm UTC, data_tests: [not_null]}
+      - {name: local_date, description: Ngày theo giờ Việt Nam, data_tests: [not_null]}
+      - {name: duration_s, description: Giây}
+  - name: silver_student_history
+    description: SCD2 nửa mở [valid_from, valid_to) theo giờ hiệu lực, không phải giờ nạp.
+    columns: [{name: student_id, data_tests: [not_null]}]
+  - name: silver_student
+    columns: [{name: student_id, data_tests: [unique, not_null]}]
+  - name: silver_account
+    columns: [{name: lms_ref, data_tests: [unique, not_null]}]
+  - name: silver_fin_account
+    columns: [{name: payer_ref, data_tests: [unique, not_null]}]
+  - name: silver_payment
+    columns: [{name: payment_id, data_tests: [unique, not_null]}]
+  - name: silver_assessment
+    columns: [{name: submission_id, data_tests: [unique, not_null]}]
+  - name: silver_identity_link
+    description: Mỗi mã nguồn thuộc đúng một entity_id.

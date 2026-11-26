@@ -1,0 +1,12 @@
+dataset: finance.account
+version: 1
+owner: finance-team
+grain: [payer_ref]
+freshness: {expected: P1D, breach: P2D}
+compatibility: backward
+columns:
+  payer_ref: {type: string, required: true, unique: true}
+  full_name: {type: string, required: true, classification: personal}
+  dob: {type: date, classification: personal}
+  phone: {type: string, classification: personal}
+  updated_at: {type: timestamp, required: true, timezone: Asia/Ho_Chi_Minh}

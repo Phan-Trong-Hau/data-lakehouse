@@ -1,0 +1,8 @@
+# Copy to $DAGSTER_HOME. At most 2 runs, and one step at a time per pool.
+run_coordinator:
+  module: dagster.core.run_coordinator
+  class: QueuedRunCoordinator
+concurrency:
+  runs: {max_concurrent_runs: 2}
+  pools: {default_limit: 1}
+telemetry: {enabled: false}
