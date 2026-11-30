@@ -5,7 +5,7 @@ chất lượng, contract, đối sánh người hoàn tác được, lineage c�
 Dữ liệu pipeline là **tổng hợp**; OULAD (CC BY 4.0) chỉ dùng cho profiling và lab Parquet.
 
 Đã làm tuần 1–26; từng tuần và phần còn thiếu: [docs/STATUS.md](docs/STATUS.md).
-Kế hoạch: [PLAN](docs/PLAN.md) · [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [ADR](docs/adr) · [BASELINE](docs/BASELINE.md).
+Tài liệu: [SPEC](docs/SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [ADR](docs/adr) · [BASELINE](docs/BASELINE.md).
 
 ## Chạy
 

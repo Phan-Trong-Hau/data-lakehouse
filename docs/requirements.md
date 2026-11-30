@@ -1,7 +1,6 @@
 # Yêu cầu (tuần 1)
 
-> Vai trò và câu hỏi dưới đây là **giả định**, chưa phỏng vấn người thật. Phỏng vấn: CHƯA LÀM
-> (mẫu ở [interview-template.md](interview-template.md)).
+> Vai trò và câu hỏi dưới đây là **giả định**, chưa phỏng vấn người thật. Phỏng vấn: CHƯA LÀM.
 
 ## Vai trò
 

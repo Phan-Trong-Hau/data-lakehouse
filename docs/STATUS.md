@@ -5,7 +5,7 @@ Mọi thay đổi nằm ở working tree, **chưa commit, chưa gắn tag** v0.1
 
 | Tuần | Trạng thái | Bằng chứng (file, lệnh) | Còn thiếu |
 |--:|---|---|---|
-| 1 | một phần | `docs/requirements.md`, `docs/glossary.md`, `queries/` | Phỏng vấn người thật CHƯA LÀM (`docs/interview-template.md`) |
+| 1 | một phần | `docs/requirements.md`, `docs/glossary.md`, `queries/` | Phỏng vấn người thật CHƯA LÀM |
 | 2 | xong | `docs/data-card.md`; `uv run python -m labs.oulad.profile` | Làm bằng script, không phải notebook |
 | 3 | xong | `generator/`; `pytest tests/test_ingest.py -k generator` | |
 | 4 | xong | `labs/parquet/`; `uv run python -m labs.parquet.run` | "Lạnh" là fadvise, không drop_caches |
@@ -31,7 +31,6 @@ Mọi thay đổi nằm ở working tree, **chưa commit, chưa gắn tag** v0.1
 | 24 | xong | `lineage/runtime.py`; sự kiện kiểm bằng JSON Schema chính thức OpenLineage 2-0-2 (`lineage/spec/`, `tests/test_lineage.py`) | Chưa gửi vào server lineage |
 | 25 | một phần | `tools/impact/`; `uv run python -m tools.impact.evaluate` | Lần đầu 18/20 (precision 0,651), sửa UNION ALL rồi 20/20 trên cùng bộ. Bot PR CHƯA CHẠY |
 | 26 | một phần | `incidents/`; `uv run python -m incidents.drill` | Người khác chèn lỗi, bấm giờ người: CHƯA LÀM. Tag v0.2 chưa gắn |
-| Cổng Q1–Q4 | CHƯA QUA | `docs/gates.md` | Thi miệng, người khác chèn lỗi |
 | 27 | xong | `labs/wal/results.md`; `uv run python -m labs.wal.run` (cần `make up`) | |
 | 28 | xong | `compose.yaml` profile cdc, `cdc/application.properties`; `stream/results.md` | Debezium/Redpanda 1 nút |
 | 29 | xong | `stream/consumer.py`; `pytest tests/test_stream.py` (100 crash giả); `make cdc-up && python -m stream.kill_lab 100`: 100 SIGKILL thật, khớp nguồn, 0 trùng | |
